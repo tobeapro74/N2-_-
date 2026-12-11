@@ -5,8 +5,21 @@
   <a href="/" class="back-link" aria-label="대시보드로 이동">
     <i class="bi bi-chevron-left" aria-hidden="true"></i>홈
   </a>
-  <h5 class="mb-0 d-none d-md-block"><i class="bi bi-cloud-sun"></i> <%= today.course %> 날씨</h5>
-  <h6 class="mb-0 d-md-none"><i class="bi bi-cloud-sun"></i> <%= today.course %></h6>
+  <!-- 골프장 선택 드롭다운: 선택 시 해당 골프장 날씨 상세로 이동 -->
+  <div class="dropdown">
+    <button class="weather-course-select dropdown-toggle" type="button" id="weatherCourseDropdown" data-bs-toggle="dropdown" aria-expanded="false" aria-label="골프장 선택">
+      <i class="bi bi-cloud-sun"></i> <span><%= today.course %></span>
+    </button>
+    <ul class="dropdown-menu" aria-labelledby="weatherCourseDropdown">
+      <% courseOptions.forEach(function(name) { %>
+      <li>
+        <a class="dropdown-item <%= name === today.course ? 'active' : '' %>" href="/weather/view/<%= encodeURIComponent(name) %>">
+          <%= name %>
+        </a>
+      </li>
+      <% }) %>
+    </ul>
+  </div>
 </div>
 
 <!-- 오늘의 날씨 -->

@@ -24,6 +24,9 @@ const requireAuthApi = (req, res, next) => {
   next();
 };
 
+// 날씨 상세 화면 골프장 선택 목록 (2027년 정기 행사 골프장)
+const WEATHER_COURSE_OPTIONS = ['몽베르CC', '타이거CC', '대영베이스CC', '대영힐스CC'];
+
 /**
  * 날씨 페이지 렌더링 (순서 중요: 먼저 정의)
  * GET /weather/view/:courseName
@@ -51,6 +54,10 @@ router.get('/view/:courseName', requireAuth, async (req, res) => {
 
     res.render('weather/detail', {
       title: `${courseName} 날씨`,
+      // 목록에 없는 골프장(예: 일정에서 진입한 다른 구장)도 현재 선택값으로 표시
+      courseOptions: WEATHER_COURSE_OPTIONS.includes(courseName)
+        ? WEATHER_COURSE_OPTIONS
+        : [courseName, ...WEATHER_COURSE_OPTIONS],
       today: todayWeather,
       weekly: weeklyForecast,
       getRatingStars: weather.getRatingStars

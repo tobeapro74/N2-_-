@@ -1,4 +1,4 @@
-const CACHE_NAME = 'n2golf-v45';
+const CACHE_NAME = 'n2golf-v46';
 
 // 초기 캐시할 정적 파일
 const STATIC_ASSETS = [

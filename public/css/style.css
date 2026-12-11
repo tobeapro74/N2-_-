@@ -2598,7 +2598,13 @@ div.weather-day-clickable.is-selected { box-shadow: 0 0 0 2px #198754; }
   -webkit-tap-highlight-color: transparent;
 }
 .course-row:last-child { border-bottom: none; }
-.course-row.course-clickable { cursor: pointer; }
+.course-row.course-clickable {
+  cursor: pointer;
+  /* .course-clickable의 음수 여백/둥근 모서리가 목록 정렬을 깨지 않도록 초기화 */
+  margin: 0;
+  border-radius: 0;
+  padding: 13px 16px;
+}
 .course-row.course-clickable:active { background: #f8f9fa; }
 
 .course-row-icon {

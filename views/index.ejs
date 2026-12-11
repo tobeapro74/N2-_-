@@ -231,12 +231,11 @@
       <span class="info-section-title">실시간 교통</span>
       <div class="dropdown">
         <button class="info-dropdown-btn dropdown-toggle" type="button" id="trafficCourseDropdown" data-bs-toggle="dropdown" aria-expanded="false">
-          <span id="selectedCourseName">양지파인</span>
+          <span id="selectedCourseName">몽베르</span>
         </button>
         <ul class="dropdown-menu dropdown-menu-start" aria-labelledby="trafficCourseDropdown">
           <li><a class="dropdown-item" href="#" onclick="selectTrafficCourse('montbleu'); return false;">몽베르</a></li>
           <li><a class="dropdown-item" href="#" onclick="selectTrafficCourse('tiger'); return false;">타이거</a></li>
-          <li><a class="dropdown-item" href="#" onclick="selectTrafficCourse('yangji'); return false;">양지파인</a></li>
           <li><a class="dropdown-item" href="#" onclick="selectTrafficCourse('daeyoungHills'); return false;">대영힐스</a></li>
           <li><a class="dropdown-item" href="#" onclick="selectTrafficCourse('daeyoungBase'); return false;">대영베이스</a></li>
         </ul>
@@ -1126,7 +1125,7 @@ function formatDate(dateStr) {
 
 // 날씨 위젯 로드
 async function loadWeatherWidget() {
-  const courses = ['양지파인CC', '대영힐스CC', '대영베이스CC'];
+  const courses = ['몽베르CC', '타이거CC', '대영베이스CC', '대영힐스CC'];
   const weatherCards = document.getElementById('weatherCards');
   const weatherDateEl = document.getElementById('weatherDate');
   if (!weatherCards) return;
@@ -1526,8 +1525,8 @@ async function loadTrafficWidget(forceRefresh = false) {
   }
 }
 
-// 선택된 교통 골프장 (기본: 양지파인)
-let selectedTrafficCourse = 'yangji';
+// 선택된 교통 골프장 (기본: 몽베르)
+let selectedTrafficCourse = 'montbleu';
 
 // 교통 골프장 선택
 function selectTrafficCourse(key) {

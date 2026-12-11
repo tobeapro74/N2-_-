@@ -87,6 +87,33 @@ router.get('/:courseName/weekly', requireAuthApi, async (req, res) => {
 });
 
 /**
+ * 특정 골프장의 하루 1시간 단위 날씨 조회 (순서 중요: :courseName보다 먼저)
+ * GET /api/weather/:courseName/hourly?date=YYYY-MM-DD
+ */
+router.get('/:courseName/hourly', requireAuthApi, async (req, res) => {
+  const courseName = decodeURIComponent(req.params.courseName);
+  const date = req.query.date || new Date().toISOString().split('T')[0];
+
+  // 날짜 형식 검증
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+    return res.status(400).json({ error: '날짜 형식이 올바르지 않습니다.' });
+  }
+
+  try {
+    const hours = await weather.getHourlyForecastAsync(courseName, date);
+
+    if (!hours) {
+      return res.status(404).json({ error: '해당 날짜의 시간별 예보를 찾을 수 없습니다.' });
+    }
+
+    res.json({ course: courseName, date, hours });
+  } catch (error) {
+    console.error('시간별 예보 API 오류:', error);
+    res.status(500).json({ error: '날씨 정보를 불러오는 중 오류가 발생했습니다.' });
+  }
+});
+
+/**
  * 특정 골프장의 오늘 날씨 조회
  * GET /api/weather/:courseName
  */

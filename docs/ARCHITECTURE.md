@@ -863,6 +863,29 @@ connectSrc: [
 ],
 ```
 
+### 8.7 대상 골프장 및 날씨 연동 (2027년 정기 행사 기준)
+
+교통·날씨 위젯의 대상 골프장은 2027년 연단체 정기 행사에 맞춰 **몽베르CC, 타이거CC, 대영베이스CC, 대영힐스CC** 4곳입니다. (양지파인CC는 제외, 코드의 가는길 데이터만 보존)
+
+| 골프장 | 좌표 | 비고 |
+|--------|------|------|
+| 몽베르CC | 38.0742, 127.3056 | 포천시 산정호수로 359-12, 여의도역 출발만 제공 |
+| 타이거CC | 37.9240, 126.8971 | 파주시 법원읍 술이홀로 1803, 여의도역 출발만 제공 |
+
+- 좌표는 OpenStreetMap(Nominatim)에서 주소 일치 지점으로 조회했습니다.
+- 교통: `routes/traffic.js`의 `golfCourseCoords`, `getDefaultDurations`, `getTrafficState`와 `views/index.ejs`의 `trafficRoutes`에 정의합니다.
+- 날씨: `models/weather.js`의 `golfCourseLocations`에 정의합니다.
+
+#### 시간별 날씨 API
+
+| 엔드포인트 | 설명 |
+|------------|------|
+| `GET /api/weather/:courseName/hourly?date=YYYY-MM-DD` | 해당 날짜 0~23시 1시간 단위 날씨 (로그인 필요) |
+
+- Open-Meteo `hourly` 데이터를 골프장별 7일치로 30분 캐싱하고, 요청 날짜만 필터링해 반환합니다.
+- 날짜 형식 오류 400, 예보 범위 밖/없는 골프장 404.
+- 날씨 상세 화면(`views/weather/detail.ejs`)에서 1주일 예보의 날짜를 누르면 해당일 시간별 날씨가 아래에 표시됩니다.
+
 ---
 
 ## 9. 전역 로딩 인디케이터

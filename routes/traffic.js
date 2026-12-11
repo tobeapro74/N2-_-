@@ -96,8 +96,6 @@ router.get('/duration', requireAuthApi, async (req, res) => {
 
     const results = {};
     const routes = [
-      { from: 'yeouido', to: 'yangji' },
-      { from: 'jamsil', to: 'yangji' },
       { from: 'yeouido', to: 'daeyoungHills' },
       { from: 'jamsil', to: 'daeyoungHills' },
       { from: 'yeouido', to: 'daeyoungBase' },
@@ -106,7 +104,7 @@ router.get('/duration', requireAuthApi, async (req, res) => {
       { from: 'yeouido', to: 'tiger' }
     ];
 
-    console.log('[Traffic API] 카카오 모빌리티 API 호출 시작 (8개 경로)');
+    console.log('[Traffic API] 카카오 모빌리티 API 호출 시작 (6개 경로)');
 
     // 카카오 모빌리티 API 호출
     for (const route of routes) {

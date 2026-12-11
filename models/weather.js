@@ -29,6 +29,20 @@ const golfCourseLocations = {
     city: '충주',
     lat: 36.9910,
     lon: 127.9259
+  },
+  '몽베르CC': {
+    name: '몽베르CC',
+    region: '경기도 포천시',
+    city: '포천',
+    lat: 38.0742,
+    lon: 127.3056
+  },
+  '타이거CC': {
+    name: '타이거CC',
+    region: '경기도 파주시',
+    city: '파주',
+    lat: 37.9240,
+    lon: 126.8971
   }
 };
 
@@ -244,6 +258,68 @@ async function getWeeklyForecastAsync(courseName, startDate) {
 }
 
 /**
+ * Open-Meteo API에서 시간별 날씨 데이터 가져오기 (7일치)
+ */
+async function fetchHourlyFromAPI(lat, lon) {
+  const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&hourly=temperature_2m,apparent_temperature,relative_humidity_2m,precipitation_probability,weather_code,wind_speed_10m,wind_direction_10m&timezone=Asia/Seoul&forecast_days=7`;
+
+  const response = await fetch(url);
+  if (!response.ok) {
+    throw new Error('시간별 날씨 API 호출 실패');
+  }
+  return response.json();
+}
+
+/**
+ * 특정 날짜의 1시간 단위 날씨 조회 (비동기)
+ * 캐싱: 골프장별 7일치를 30분 TTL로 저장
+ * @returns {Array|null} 해당 날짜의 시간별 데이터 (0~23시), 골프장/날짜가 없으면 null
+ */
+async function getHourlyForecastAsync(courseName, date) {
+  const location = getGolfCourseLocation(courseName);
+  if (!location) return null;
+
+  const cacheKey = `weather_hourly_${courseName}`;
+  let hourlyData = cacheManager.get(cacheKey);
+
+  if (!hourlyData) {
+    try {
+      console.log(`[Weather API] API 호출: ${courseName} (시간별)`);
+      const apiData = await fetchHourlyFromAPI(location.lat, location.lon);
+      const h = apiData.hourly;
+
+      hourlyData = h.time.map((time, i) => {
+        const info = parseWeatherCode(h.weather_code[i]);
+        return {
+          date: time.substring(0, 10),
+          hour: parseInt(time.substring(11, 13), 10),
+          weather: info.weather,
+          icon: info.icon,
+          color: info.color,
+          temperature: Math.round(h.temperature_2m[i]),
+          feelsLike: Math.round(h.apparent_temperature[i]),
+          humidity: h.relative_humidity_2m[i],
+          precipitation: h.precipitation_probability[i] || 0,
+          wind: {
+            direction: getWindDirection(h.wind_direction_10m[i]),
+            speed: Math.round(h.wind_speed_10m[i] / 3.6) // km/h -> m/s
+          }
+        };
+      });
+
+      cacheManager.set(cacheKey, hourlyData, TTL.THIRTY_MINUTES);
+      console.log(`[Weather API] 캐시 저장: ${courseName} 시간별 (TTL: 30분)`);
+    } catch (error) {
+      console.error('시간별 날씨 API 오류:', error);
+      return null;
+    }
+  }
+
+  const dayHours = hourlyData.filter(item => item.date === date);
+  return dayHours.length > 0 ? dayHours : null;
+}
+
+/**
  * 동기식 래퍼 (기존 코드 호환용)
  */
 function getWeatherForDate(courseName, date) {
@@ -449,6 +525,7 @@ module.exports = {
   getWeeklyForecast,
   getWeatherForDateAsync,
   getWeeklyForecastAsync,
+  getHourlyForecastAsync,
   getRatingStars,
   generateGolfAdvice,
   weatherCodeMap

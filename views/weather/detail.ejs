@@ -210,7 +210,7 @@
         </thead>
         <tbody>
           <% weekly.forecast.forEach((day, index) => { %>
-          <tr class="text-center <%= index === 0 ? 'table-success' : '' %>">
+          <tr class="text-center weather-day-clickable <%= index === 0 ? 'table-success' : '' %>" data-date="<%= day.date %>" role="button" tabindex="0">
             <td>
               <strong><%= day.date.substring(5) %></strong>
               <small class="text-muted">(<%= day.dayOfWeek %>)</small>
@@ -248,7 +248,7 @@
     <div class="d-md-none p-2">
       <div class="d-flex gap-2 overflow-auto pb-1" style="scrollbar-width: thin;">
         <% weekly.forecast.forEach((day, index) => { %>
-        <div class="flex-shrink-0 border rounded text-center <%= index === 0 ? 'border-success border-2' : '' %>" style="width: 75px;">
+        <div class="flex-shrink-0 border rounded text-center weather-day-clickable <%= index === 0 ? 'border-success border-2' : '' %>" style="width: 75px;" data-date="<%= day.date %>" role="button" tabindex="0">
           <div class="<%= index === 0 ? 'bg-success text-white' : 'bg-light' %> py-1" style="font-size: 0.85rem;">
             <strong><%= day.date.substring(5) %></strong>
             <span>(<%= day.dayOfWeek %>)</span>
@@ -272,9 +272,109 @@
   </div>
 </div>
 
+<!-- 시간별 예보 (1주일 예보에서 날짜 클릭 시 표시) -->
+<div class="card mb-3" id="hourlyCard">
+  <div class="card-header py-2 d-flex justify-content-between align-items-center">
+    <small class="mb-0 fw-bold"><i class="bi bi-clock"></i> 시간별 날씨 <span id="hourlyDateLabel" class="text-success"></span></small>
+    <small class="text-muted d-none d-md-inline">위 예보에서 날짜를 누르면 바뀝니다</small>
+  </div>
+  <div class="card-body p-2">
+    <div id="hourlyContent" class="hourly-scroll">
+      <div class="text-muted text-center py-3 w-100">불러오는 중...</div>
+    </div>
+  </div>
+</div>
+
 <div class="alert alert-info py-2 mb-3" style="font-size: 0.85rem;">
   <i class="bi bi-info-circle"></i>
   Open-Meteo API를 통해 실시간 날씨 정보를 제공합니다.
 </div>
+
+<script>
+// 시간별 날씨: 1주일 예보의 날짜를 누르면 해당일 1시간 단위 날씨 표시
+(function() {
+  var courseName = <%- JSON.stringify(today.course) %>;
+  var weekdays = ['일', '월', '화', '수', '목', '금', '토'];
+  var contentEl = document.getElementById('hourlyContent');
+  var labelEl = document.getElementById('hourlyDateLabel');
+  var requestSeq = 0;
+
+  // 텍스트 이스케이프
+  function esc(text) {
+    return String(text).replace(/[&<>"']/g, function(c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  // 선택된 날짜 강조 표시
+  function markSelected(date) {
+    document.querySelectorAll('.weather-day-clickable').forEach(function(el) {
+      el.classList.toggle('is-selected', el.dataset.date === date);
+    });
+  }
+
+  function formatLabel(date) {
+    var d = new Date(date + 'T00:00:00');
+    return '(' + (d.getMonth() + 1) + '/' + d.getDate() + ' ' + weekdays[d.getDay()] + ')';
+  }
+
+  function renderHours(hours) {
+    var html = '';
+    hours.forEach(function(h) {
+      var rainClass = h.precipitation >= 50 ? 'text-primary fw-bold' : 'text-muted';
+      // 라운딩 시간대(05~18시)는 배경으로 구분
+      var playClass = (h.hour >= 5 && h.hour <= 18) ? 'hourly-item--play' : '';
+      html += '<div class="hourly-item ' + playClass + '" data-hour="' + h.hour + '">'
+        + '<div class="hourly-hour">' + h.hour + '시</div>'
+        + '<i class="bi ' + esc(h.icon) + ' text-' + esc(h.color) + ' hourly-icon"></i>'
+        + '<div class="hourly-temp">' + h.temperature + '°</div>'
+        + '<div class="hourly-sub ' + rainClass + '"><i class="bi bi-droplet"></i>' + h.precipitation + '%</div>'
+        + '<div class="hourly-sub">' + h.wind.speed + 'm/s</div>'
+        + '</div>';
+    });
+    contentEl.innerHTML = html;
+
+    // 라운딩 시작 시간대(5시)가 보이도록 스크롤
+    var start = contentEl.querySelector('[data-hour="5"]');
+    if (start) contentEl.scrollLeft = start.offsetLeft - contentEl.offsetLeft - 4;
+  }
+
+  function loadHourly(date) {
+    var seq = ++requestSeq;
+    markSelected(date);
+    labelEl.textContent = formatLabel(date);
+    contentEl.innerHTML = '<div class="text-muted text-center py-3 w-100">불러오는 중...</div>';
+
+    fetch('/api/weather/' + encodeURIComponent(courseName) + '/hourly?date=' + encodeURIComponent(date))
+      .then(function(res) {
+        if (!res.ok) throw new Error('fail');
+        return res.json();
+      })
+      .then(function(data) {
+        // 빠르게 다른 날짜를 누른 경우 이전 응답은 무시
+        if (seq !== requestSeq) return;
+        renderHours(data.hours);
+      })
+      .catch(function() {
+        if (seq !== requestSeq) return;
+        contentEl.innerHTML = '<div class="text-danger text-center py-3 w-100">시간별 날씨를 불러오지 못했습니다.</div>';
+      });
+  }
+
+  document.querySelectorAll('.weather-day-clickable').forEach(function(el) {
+    el.addEventListener('click', function() { loadHourly(el.dataset.date); });
+    el.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        loadHourly(el.dataset.date);
+      }
+    });
+  });
+
+  // 기본값: 오늘
+  var first = document.querySelector('.weather-day-clickable');
+  if (first) loadHourly(first.dataset.date);
+})();
+</script>
 
 <%- include('../partials/footer') %>

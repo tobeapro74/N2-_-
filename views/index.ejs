@@ -231,7 +231,7 @@
       <span class="info-section-title">실시간 교통</span>
       <div class="dropdown">
         <button class="info-dropdown-btn dropdown-toggle" type="button" id="trafficCourseDropdown" data-bs-toggle="dropdown" aria-expanded="false">
-          <span id="selectedCourseName">몽베르</span>
+          <span id="selectedCourseName">타이거</span>
         </button>
         <ul class="dropdown-menu dropdown-menu-start" aria-labelledby="trafficCourseDropdown">
           <li><a class="dropdown-item" href="#" onclick="selectTrafficCourse('montbleu'); return false;">몽베르</a></li>
@@ -1525,8 +1525,8 @@ async function loadTrafficWidget(forceRefresh = false) {
   }
 }
 
-// 선택된 교통 골프장 (기본: 몽베르)
-let selectedTrafficCourse = 'montbleu';
+// 선택된 교통 골프장 (기본: 타이거)
+let selectedTrafficCourse = 'tiger';
 
 // 교통 골프장 선택
 function selectTrafficCourse(key) {

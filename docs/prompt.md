@@ -479,6 +479,7 @@
 | ---- | ------------- |
 | - | QR 코드 접속 시 410 GONE 발생 원인 분석 — QR이 프로젝트명 변경 전 옛 주소(my-first-app-git-main-...vercel.app)를 가리킴. 현재 운영 주소 https://n2golf.vercel.app 으로 새 QR 이미지 생성(public/n2golf-qr.png) 후 디코딩 검증 |
 | - | 홈 화면에 공지사항 배너 추가 — "2027년 연단체 라운딩 정기 행사 안내". 배너 클릭 시 모달로 몽베르CC(1째 일요일)/타이거CC(2째 토요일)/대영베이스·힐스CC(4째 토요일) 일정·그린피·할인 안내 표시 (views/index.ejs, public/css/style.css) |
+| - | 공지 모달의 타이거CC 항목에서 "구장 변경" 배지 제거 |
 
 ---
 

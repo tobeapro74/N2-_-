@@ -207,7 +207,7 @@ function getDefaultDurations() {
     },
     tiger: {
       yeouido: { duration: 59, distance: 60, trafficState: '보통' },
-      jamsil: { duration: 70, distance: 58, trafficState: '보통' }
+      jamsil: { duration: 69, distance: 58, trafficState: '보통' }
     }
   };
 }
@@ -219,7 +219,7 @@ function getTrafficState(duration, courseId, fromId) {
     daeyoungHills: { yeouido: 120, jamsil: 110 },
     daeyoungBase: { yeouido: 120, jamsil: 110 },
     montbleu: { yeouido: 82, jamsil: 71 },
-    tiger: { yeouido: 59, jamsil: 70 }
+    tiger: { yeouido: 59, jamsil: 69 }
   };
 
   const baseTime = baseTimes[courseId]?.[fromId] || 60;

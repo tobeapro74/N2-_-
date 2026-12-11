@@ -101,10 +101,12 @@ router.get('/duration', requireAuthApi, async (req, res) => {
       { from: 'yeouido', to: 'daeyoungBase' },
       { from: 'jamsil', to: 'daeyoungBase' },
       { from: 'yeouido', to: 'montbleu' },
-      { from: 'yeouido', to: 'tiger' }
+      { from: 'jamsil', to: 'montbleu' },
+      { from: 'yeouido', to: 'tiger' },
+      { from: 'jamsil', to: 'tiger' }
     ];
 
-    console.log('[Traffic API] 카카오 모빌리티 API 호출 시작 (6개 경로)');
+    console.log('[Traffic API] 카카오 모빌리티 API 호출 시작 (8개 경로)');
 
     // 카카오 모빌리티 API 호출
     for (const route of routes) {
@@ -200,10 +202,12 @@ function getDefaultDurations() {
       jamsil: { duration: 110, distance: 98, trafficState: '보통' }
     },
     montbleu: {
-      yeouido: { duration: 90, distance: 90, trafficState: '보통' }
+      yeouido: { duration: 90, distance: 90, trafficState: '보통' },
+      jamsil: { duration: 75, distance: 75, trafficState: '보통' }
     },
     tiger: {
-      yeouido: { duration: 50, distance: 50, trafficState: '보통' }
+      yeouido: { duration: 50, distance: 50, trafficState: '보통' },
+      jamsil: { duration: 70, distance: 70, trafficState: '보통' }
     }
   };
 }
@@ -214,8 +218,8 @@ function getTrafficState(duration, courseId, fromId) {
     yangji: { yeouido: 70, jamsil: 60 },
     daeyoungHills: { yeouido: 120, jamsil: 110 },
     daeyoungBase: { yeouido: 120, jamsil: 110 },
-    montbleu: { yeouido: 90 },
-    tiger: { yeouido: 50 }
+    montbleu: { yeouido: 90, jamsil: 75 },
+    tiger: { yeouido: 50, jamsil: 70 }
   };
 
   const baseTime = baseTimes[courseId]?.[fromId] || 60;

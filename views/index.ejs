@@ -101,6 +101,16 @@
   <% } %>
 </div>
 
+<!-- ③-1 공지사항 배너 (2027년 연단체 정기 라운딩 안내) -->
+<div class="ss-banner ss-banner--notice mb-3" data-bs-toggle="modal" data-bs-target="#yearlyRoundNoticeModal" role="button">
+  <div class="ss-banner-icon">📢</div>
+  <div class="ss-banner-text">
+    <div class="ss-banner-date ss-banner-date--notice">공지사항</div>
+    <div class="ss-banner-msg">2027년 연단체 라운딩 정기 행사 안내</div>
+  </div>
+  <i class="bi bi-chevron-right ss-banner-arrow"></i>
+</div>
+
 <!-- ③ 공지 배너 (다가오는 일정 + 날씨 문구) -->
 <% if (nextSchedule) { %>
 <div class="ss-banner mb-3" onclick="location.href='/schedules/<%= nextSchedule.id %>'">
@@ -290,6 +300,52 @@
 </div>
 
 <!-- 군산CC 안내 모달 -->
+<!-- 2027년 연단체 라운딩 정기 행사 안내 모달 -->
+<div class="modal fade" id="yearlyRoundNoticeModal" tabindex="-1" aria-labelledby="yearlyRoundNoticeLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content border-0 shadow">
+      <div class="modal-header bg-success text-white py-3">
+        <div>
+          <h5 class="modal-title mb-1" id="yearlyRoundNoticeLabel">📢 2027년 연단체 라운딩 정기 행사 안내</h5>
+          <small class="opacity-75">연단체 월 2회 라운딩 정기 행사</small>
+        </div>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="닫기"></button>
+      </div>
+      <div class="modal-body notice-body">
+        <div class="notice-item">
+          <div class="notice-item-title">1) 매월 1번째 일요일 오전 7시대</div>
+          <ul>
+            <li>구장: <strong>몽베르CC</strong> (경기도 포천시, 여의도에서 1시간 30분, 일요일 5시 이전 출발 기준)</li>
+            <li>그린피: 평균 18 ~ 21만원 (홈페이지 참고)</li>
+            <li>추가할인: 3개팀 이상 이용 시 1인 면제</li>
+          </ul>
+        </div>
+        <div class="notice-item">
+          <div class="notice-item-title">2) 매월 2번째 토요일 오전 6시대 <span class="badge bg-warning text-dark">구장 변경</span></div>
+          <ul>
+            <li>구장: <strong>타이거CC</strong> (경기도 파주시, 여의도에서 50분, 토요일 5시 이전 출발 기준)</li>
+            <li>그린피: 인당 2만원 할인 (홈페이지 지정가 대비)</li>
+            <li>추가할인: 3개팀 이상 7만원/전체, 5개팀 이상 14만원/전체, 7·8월 연속 진행 시 추가 2만원/인</li>
+          </ul>
+        </div>
+        <div class="notice-item mb-0">
+          <div class="notice-item-title">3) 매월 4번째 토요일 오전 6시대</div>
+          <ul>
+            <li>구장: 홀수월 <strong>대영베이스CC</strong> / 짝수월 <strong>대영힐스CC</strong></li>
+            <li>충북 충주시, 여의도에서 1시간 30분, 토요일 5시 이전 출발 기준</li>
+            <li>그린피: 작년과 동일 수준, 11.9만원/인 ~ 18.9만원</li>
+            <li>추가할인: 3개팀 이상 1인 그린피 면제, 5개팀 이상 2인 그린피 면제</li>
+            <li>아침식사 무료 제공 (단, 7·8월 제외)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="modal-footer justify-content-center py-2">
+        <button type="button" class="btn btn-success btn-sm px-4" data-bs-dismiss="modal">확인</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div class="modal fade" id="gunsanModal" tabindex="-1">
   <div class="modal-dialog modal-dialog-centered">
     <div class="modal-content border-0 shadow">

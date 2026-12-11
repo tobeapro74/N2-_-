@@ -2260,6 +2260,24 @@ a:active .card {
   font-size: var(--text-sm);
 }
 
+/* 공지사항 배너 (강조) */
+.ss-banner--notice {
+  border-left: 4px solid #198754;
+  background: #f4fbf6;
+}
+.ss-banner-date--notice { color: #146c43; }
+
+/* 공지사항 모달 본문 */
+.notice-body { font-size: var(--text-sm); line-height: 1.5; }
+.notice-item { margin-bottom: 16px; }
+.notice-item-title {
+  font-weight: 700;
+  color: #146c43;
+  margin-bottom: 4px;
+}
+.notice-item ul { margin: 0; padding-left: 1.1rem; }
+.notice-item li { margin-bottom: 2px; }
+
 /* My스코어 헤더 */
 .ss-myscore-header {
   display: flex;

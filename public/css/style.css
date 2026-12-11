@@ -2444,6 +2444,13 @@ div.weather-day-clickable.is-selected { box-shadow: 0 0 0 2px #198754; }
   overflow: hidden;
 }
 
+.info-section--dropdown {
+  /* 드롭다운 메뉴가 카드 밖으로 펼쳐질 수 있도록 잘림 해제 */
+  overflow: visible;
+  position: relative;
+  z-index: 5;
+}
+
 .info-section-header {
   display: flex;
   align-items: center;

@@ -20,15 +20,15 @@ const golfCourseLocations = {
     name: '대영힐스CC',
     region: '충북 충주시',
     city: '충주',
-    lat: 36.9910,
-    lon: 127.9259
+    lat: 36.9517,
+    lon: 127.8536
   },
   '대영베이스CC': {
     name: '대영베이스CC',
     region: '충북 충주시',
     city: '충주',
-    lat: 36.9910,
-    lon: 127.9259
+    lat: 36.9461,
+    lon: 127.8336
   },
   '몽베르CC': {
     name: '몽베르CC',
@@ -302,6 +302,7 @@ async function getHourlyForecastAsync(courseName, date) {
           precipitation: h.precipitation_probability[i] || 0,
           wind: {
             direction: getWindDirection(h.wind_direction_10m[i]),
+            degrees: Math.round(h.wind_direction_10m[i]),
             speed: Math.round(h.wind_speed_10m[i] / 3.6) // km/h -> m/s
           }
         };

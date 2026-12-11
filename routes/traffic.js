@@ -28,13 +28,13 @@ const golfCourseCoords = {
   },
   daeyoungHills: {
     name: '대영힐스CC',
-    lat: 37.0089,
-    lng: 127.8894
+    lat: 36.9517,
+    lng: 127.8536
   },
   daeyoungBase: {
     name: '대영베이스CC',
-    lat: 37.0056,
-    lng: 127.8912
+    lat: 36.9461,
+    lng: 127.8336
   },
   montbleu: {
     name: '몽베르CC',

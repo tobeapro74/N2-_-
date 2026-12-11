@@ -269,6 +269,7 @@
           <span class="course-row-name">몽베르CC</span>
           <span class="course-row-sub">경기도 포천시 · 매월 1째주 일</span>
         </div>
+        <a href="javascript:void(0)" class="course-row-dir direction-btn" data-course="montbleu"><i class="bi bi-navigation-fill"></i></a>
       </div>
       <div class="course-row">
         <div class="course-row-icon"><i class="bi bi-flag-fill text-success"></i></div>
@@ -276,6 +277,7 @@
           <span class="course-row-name">타이거CC</span>
           <span class="course-row-sub">경기도 파주시 · 매월 2째주 토</span>
         </div>
+        <a href="javascript:void(0)" class="course-row-dir direction-btn" data-course="tiger"><i class="bi bi-navigation-fill"></i></a>
       </div>
       <div class="course-row course-clickable" role="button" tabindex="0" data-course="daeyoungBase">
         <div class="course-row-icon"><i class="bi bi-flag-fill text-success"></i></div>
@@ -619,6 +621,38 @@ const courseDirections = {
       }
     ]
   },
+  montbleu: {
+    name: '몽베르CC',
+    address: '경기도 포천시 산정호수로 359-12',
+    scheduleNote: '매월 1번째 일요일 오전 7시대 티오프 (일요일 5시 이전 출발 기준)',
+    mapUrl: 'https://map.kakao.com/link/search/' + encodeURIComponent('몽베르CC'),
+    routes: [
+      {
+        departure: '여의도역',
+        duration: 90,
+        departureTime: '05:00 이전',
+        route: '내비게이션에 도착지 주소를 입력하고 안내에 따라 이동',
+        distance: '-',
+        tips: '산악 지대라 새벽에 안개가 낄 수 있으니 여유 있게 출발하세요'
+      }
+    ]
+  },
+  tiger: {
+    name: '타이거CC',
+    address: '경기도 파주시 법원읍 술이홀로 1803',
+    scheduleNote: '매월 2번째 토요일 오전 6시대 티오프 (토요일 5시 이전 출발 기준)',
+    mapUrl: 'https://map.kakao.com/link/search/' + encodeURIComponent('타이거CC'),
+    routes: [
+      {
+        departure: '여의도역',
+        duration: 50,
+        departureTime: '05:00 이전',
+        route: '내비게이션에 도착지 주소를 입력하고 안내에 따라 이동',
+        distance: '-',
+        tips: '서울문산고속도로 당동IC 이후 국도 구간이 있으니 내비게이션을 확인하세요'
+      }
+    ]
+  },
   screenGolf: {
     name: '문래 SK스크린골프',
     address: '서울시 영등포구 문래동3가 54-1 SK V1센터 B1',
@@ -823,7 +857,7 @@ function showDirections(courseId) {
   } else {
     // 골프장인 경우 기존 로직
     html += '<div class="alert alert-success py-2 mb-3">';
-    html += '<i class="bi bi-clock"></i> <strong>도착 목표 시간: 토요일 ' + course.arrivalTime + '</strong>';
+    html += '<i class="bi bi-clock"></i> <strong>' + (course.scheduleNote || ('도착 목표 시간: 토요일 ' + course.arrivalTime)) + '</strong>';
     html += '</div>';
     html += '</div>';
 
@@ -867,9 +901,12 @@ function showDirections(courseId) {
       html += '</div>';
     });
 
+    if (course.mapUrl) {
+      html += '<a href="' + course.mapUrl + '" target="_blank" rel="noopener" class="btn btn-warning btn-sm w-100 mb-3"><i class="bi bi-map"></i> 카카오맵에서 위치 보기</a>';
+    }
     html += '<div class="alert alert-warning py-2 mb-0">';
     html += '<i class="bi bi-exclamation-triangle"></i> ';
-    html += '<small>소요 시간은 토요일 새벽 기준이며, 교통 상황에 따라 달라질 수 있습니다. 여유있게 출발하세요!</small>';
+    html += '<small>소요 시간은 새벽 기준이며, 교통 상황에 따라 달라질 수 있습니다. 여유있게 출발하세요!</small>';
     html += '</div>';
   }
 

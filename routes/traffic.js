@@ -35,6 +35,16 @@ const golfCourseCoords = {
     name: '대영베이스CC',
     lat: 37.0056,
     lng: 127.8912
+  },
+  montbleu: {
+    name: '몽베르CC',
+    lat: 38.0741861,
+    lng: 127.3055613
+  },
+  tiger: {
+    name: '타이거CC',
+    lat: 37.9239817,
+    lng: 126.8971324
   }
 };
 
@@ -91,10 +101,12 @@ router.get('/duration', requireAuthApi, async (req, res) => {
       { from: 'yeouido', to: 'daeyoungHills' },
       { from: 'jamsil', to: 'daeyoungHills' },
       { from: 'yeouido', to: 'daeyoungBase' },
-      { from: 'jamsil', to: 'daeyoungBase' }
+      { from: 'jamsil', to: 'daeyoungBase' },
+      { from: 'yeouido', to: 'montbleu' },
+      { from: 'yeouido', to: 'tiger' }
     ];
 
-    console.log('[Traffic API] 카카오 모빌리티 API 호출 시작 (6개 경로)');
+    console.log('[Traffic API] 카카오 모빌리티 API 호출 시작 (8개 경로)');
 
     // 카카오 모빌리티 API 호출
     for (const route of routes) {
@@ -188,6 +200,12 @@ function getDefaultDurations() {
     daeyoungBase: {
       yeouido: { duration: 120, distance: 108, trafficState: '보통' },
       jamsil: { duration: 110, distance: 98, trafficState: '보통' }
+    },
+    montbleu: {
+      yeouido: { duration: 90, distance: 90, trafficState: '보통' }
+    },
+    tiger: {
+      yeouido: { duration: 50, distance: 50, trafficState: '보통' }
     }
   };
 }
@@ -197,7 +215,9 @@ function getTrafficState(duration, courseId, fromId) {
   const baseTimes = {
     yangji: { yeouido: 70, jamsil: 60 },
     daeyoungHills: { yeouido: 120, jamsil: 110 },
-    daeyoungBase: { yeouido: 120, jamsil: 110 }
+    daeyoungBase: { yeouido: 120, jamsil: 110 },
+    montbleu: { yeouido: 90 },
+    tiger: { yeouido: 50 }
   };
 
   const baseTime = baseTimes[courseId]?.[fromId] || 60;

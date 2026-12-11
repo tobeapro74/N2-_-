@@ -234,6 +234,8 @@
           <span id="selectedCourseName">양지파인</span>
         </button>
         <ul class="dropdown-menu dropdown-menu-start" aria-labelledby="trafficCourseDropdown">
+          <li><a class="dropdown-item" href="#" onclick="selectTrafficCourse('montbleu'); return false;">몽베르</a></li>
+          <li><a class="dropdown-item" href="#" onclick="selectTrafficCourse('tiger'); return false;">타이거</a></li>
           <li><a class="dropdown-item" href="#" onclick="selectTrafficCourse('yangji'); return false;">양지파인</a></li>
           <li><a class="dropdown-item" href="#" onclick="selectTrafficCourse('daeyoungHills'); return false;">대영힐스</a></li>
           <li><a class="dropdown-item" href="#" onclick="selectTrafficCourse('daeyoungBase'); return false;">대영베이스</a></li>
@@ -1236,6 +1238,32 @@ function bindWeatherCardTouchEvents() {
 // 실시간 교통 정보 데이터
 // 카카오맵 좌표 기반 길찾기 URL 형식: https://map.kakao.com/link/from/출발지명,lat,lng/to/도착지명,lat,lng
 const trafficRoutes = {
+  montbleu: {
+    name: '몽베르CC',
+    color: 'info',
+    routes: [
+      {
+        departure: '여의도역',
+        destination: '몽베르CC',
+        distance: 90,
+        baseTime: 90,
+        mapUrl: 'https://map.kakao.com/link/from/여의도역,37.5216,126.9243/to/몽베르CC,38.0742,127.3056'
+      }
+    ]
+  },
+  tiger: {
+    name: '타이거CC',
+    color: 'danger',
+    routes: [
+      {
+        departure: '여의도역',
+        destination: '타이거CC',
+        distance: 50,
+        baseTime: 50,
+        mapUrl: 'https://map.kakao.com/link/from/여의도역,37.5216,126.9243/to/타이거CC,37.9240,126.8971'
+      }
+    ]
+  },
   yangji: {
     name: '양지파인CC',
     color: 'success',

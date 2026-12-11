@@ -202,12 +202,12 @@ function getDefaultDurations() {
       jamsil: { duration: 110, distance: 98, trafficState: '보통' }
     },
     montbleu: {
-      yeouido: { duration: 90, distance: 90, trafficState: '보통' },
-      jamsil: { duration: 75, distance: 75, trafficState: '보통' }
+      yeouido: { duration: 90, distance: 84, trafficState: '보통' },
+      jamsil: { duration: 75, distance: 79, trafficState: '보통' }
     },
     tiger: {
-      yeouido: { duration: 50, distance: 50, trafficState: '보통' },
-      jamsil: { duration: 70, distance: 70, trafficState: '보통' }
+      yeouido: { duration: 50, distance: 60, trafficState: '보통' },
+      jamsil: { duration: 70, distance: 58, trafficState: '보통' }
     }
   };
 }
